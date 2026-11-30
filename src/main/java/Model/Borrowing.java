@@ -1,3 +1,5 @@
+package Model;
+
 import java.time.LocalDate;
 
 /** Represents one borrowing transaction. */

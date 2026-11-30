@@ -1,3 +1,5 @@
+package Model;
+
 public class Asset {
     private final String assetId;
     private final String name;

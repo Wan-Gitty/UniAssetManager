@@ -1,3 +1,9 @@
+package View;
+
+import Manager.BorrowingManager;
+import Model.Asset;
+import Model.Borrowing;
+
 import java.time.LocalDate;
 import java.util.Comparator;
 import javafx.collections.FXCollections;

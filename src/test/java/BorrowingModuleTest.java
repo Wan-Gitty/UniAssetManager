@@ -1,3 +1,9 @@
+import Manager.AssetManager;
+import Manager.BorrowingManager;
+import Model.Asset;
+import Model.AssetStatus;
+import Model.Borrowing;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
