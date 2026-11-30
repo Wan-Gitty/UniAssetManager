@@ -1,6 +1,7 @@
 package View;
 
 import Manager.BorrowingManager;
+import Manager.AssetManager;
 import Model.Asset;
 import Model.Borrowing;
 
