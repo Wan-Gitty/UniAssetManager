@@ -1,17 +1,15 @@
 package Storage;
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class FileManager {
+public final class FileManager {
 
     public static final String USERS_FILE       = "data/users.txt";
     public static final String ASSETS_FILE      = "data/assets.txt";
@@ -21,48 +19,35 @@ public class FileManager {
     private FileManager() { }
 
     public static void ensureFileExists(String filePath) {
-        File file = new File(filePath);
+        Path file = Path.of(filePath);
         try {
-            File parent = file.getParentFile();
-            if (parent != null && !parent.exists()) {
-                parent.mkdirs();
-            }
-            if (!file.exists()) {
-                file.createNewFile();
-            }
+            if (file.getParent() != null) Files.createDirectories(file.getParent());
+            if (Files.notExists(file)) Files.createFile(file);
         } catch (IOException e) {
-            System.out.println("Could not create file " + filePath + ": " + e.getMessage());
+            throw new IllegalStateException("Unable to create " + filePath + ": " + e.getMessage(), e);
         }
     }
 
-    public static ArrayList<String> readLines(String filePath) {
-        ensureFileExists(filePath);
-        ArrayList<String> lines = new ArrayList<>();
-
-        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                line = line.trim();
-                if (!line.isEmpty()) {
-                    lines.add(line);
-                }
+    public static ArrayList<String> readLines(String path) {
+        ensureFileExists(path);
+        ArrayList<String> result = new ArrayList<>();
+        try {
+            for (String line : Files.readAllLines(Path.of(path), StandardCharsets.UTF_8)) {
+                if (!line.isBlank()) result.add(line.trim());
             }
+            return result;
         } catch (IOException e) {
-            System.out.println("Error reading " + filePath + ": " + e.getMessage());
+            throw new IllegalStateException("Unable to read " + path + ": " + e.getMessage(), e);
         }
-        return lines;
     }
 
-    public static void writeLines(String filePath, ArrayList<String> lines) {
-        ensureFileExists(filePath);
-
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filePath))) {
-            for (String line : lines) {
-                bw.write(line);
-                bw.newLine();
-            }
+    public static void writeLines(String path, ArrayList<String> lines) {
+        ensureFileExists(path);
+        try {
+            Files.write(Path.of(path), lines, StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
         } catch (IOException e) {
-            System.out.println("Error writing " + filePath + ": " + e.getMessage());
+            throw new IllegalStateException("Unable to write " + path + ": " + e.getMessage(), e);
         }
     }
 
@@ -75,18 +60,21 @@ public class FileManager {
 
     public static boolean backupDataFiles(String backupFolder) {
         initAllDataFiles();
-        File folder = new File(backupFolder);
-        if (!folder.exists()) {
-            folder.mkdirs();
+        Path folder = Path.of(backupFolder);
+        try {
+            Files.createDirectories(folder);
+        } catch (IOException e) {
+            System.out.println("Backup failed: " + e.getMessage());
+            return false;
         }
 
         String[] files = { USERS_FILE, ASSETS_FILE, BORROWINGS_FILE, MAINTENANCE_FILE };
         boolean allOk = true;
         for (String path : files) {
-            File source = new File(path);
-            File target = new File(folder, source.getName());
+            Path source = Path.of(path);
+            Path target = folder.resolve(source.getFileName());
             try {
-                Files.copy(source.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);
             } catch (IOException e) {
                 System.out.println("Backup failed for " + path + ": " + e.getMessage());
                 allOk = false;
