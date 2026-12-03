@@ -9,7 +9,7 @@ public class Staff extends User {
         this.staffNumber = num;
         this.department = dept;
     }
-
+    
     public String getStaffNumber() {
         return staffNumber;
     }
