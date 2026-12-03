@@ -6,7 +6,7 @@ public abstract class Users {
     private String email;
     private String password;
     protected String role;
-
+  
     public User(String userId, String name, String email, String password, String role) {
         this.userId = userId;
         this.name = name;
