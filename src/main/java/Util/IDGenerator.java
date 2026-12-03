@@ -2,7 +2,7 @@ package Util;
 
 import java.util.ArrayList;
 
-public class IDGenerator {
+public final class IDGenerator {
 
     private IDGenerator() { }
 
