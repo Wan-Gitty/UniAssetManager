@@ -35,12 +35,12 @@ Each team member is responsible for building their assigned domain classes acros
 
 | Member | Module / Role | Assigned Classes & Files | Data File Owned |
 | :--- | :--- | :--- | :--- |
-| **Member 1** | **User & Login Management** | • `model/User.java` *(abstract)*<br>• `model/Student.java`<br>• `model/Staff.java`<br>• `manager/UserManager.java`<br>• `view/LoginView.java` | `data/users.txt` |
-| **Member 2** | **Asset Management** | • `model/Asset.java` *(abstract)*<br>• `model/ITEquipment.java`<br>• `model/LaboratoryEquipment.java`<br>• `manager/AssetManager.java`<br>• `view/AssetView.java` | `data/assets.txt` |
-| **Member 3** | **Borrowing Management** | • `model/Borrowing.java`<br>• `manager/BorrowingManager.java`<br>• `view/BorrowingView.java` | `data/borrowings.txt` |
-| **Member 4** | **Return & Maintenance** | • `model/MaintenanceRequest.java`<br>• `manager/MaintenanceManager.java`<br>• `view/ReturnMaintenanceView.java` | `data/maintenance.txt` |
-| **Member 5** | **File Storage, IDs & Enums** | • `storage/FileManager.java`<br>• `util/IDGenerator.java`<br>• `model/AssetStatus.java`<br>• `model/BorrowingStatus.java`<br>• `model/MaintenanceStatus.java` | Initializes all 4 `.txt` files |
-| **Member 6** *(Captain)* | **JavaFX App Shell, Dashboard & Reports** | • `MainApp.java`<br>• `view/DashboardView.java`<br>• `view/ReportView.java` | `data/system_report.txt` *(export)* |
+| **QAHTAN MAGED ALI HASSAN** | **User & Login Management** | • `model/User.java` *(abstract)*<br>• `model/Student.java`<br>• `model/Staff.java`<br>• `manager/UserManager.java`<br>• `view/LoginView.java` | `data/users.txt` |
+| **HAZIQ DANIAL** | **Asset Management** | • `model/Asset.java` *(abstract)*<br>• `model/ITEquipment.java`<br>• `model/LaboratoryEquipment.java`<br>• `manager/AssetManager.java`<br>• `view/AssetView.java` | `data/assets.txt` |
+| **MOHAMAD ILHAM HAIQAL** | **Borrowing Management** | • `model/Borrowing.java`<br>• `manager/BorrowingManager.java`<br>• `view/BorrowingView.java` | `data/borrowings.txt` |
+| **AMMAR HAZIQ HIFZHAN** | **Return & Maintenance** | • `model/MaintenanceRequest.java`<br>• `manager/MaintenanceManager.java`<br>• `view/ReturnMaintenanceView.java` | `data/maintenance.txt` |
+| **MUZAMMIL KAMALUDDIN** | **File Storage, IDs & Enums** | • `storage/FileManager.java`<br>• `util/IDGenerator.java`<br>• `model/AssetStatus.java`<br>• `model/BorrowingStatus.java`<br>• `model/MaintenanceStatus.java` | Initializes all 4 `.txt` files |
+| **WAN ABDULLAH FAHMI** *(Captain)* | **JavaFX App Shell, Dashboard & Reports** | • `MainApp.java`<br>• `view/DashboardView.java`<br>• `view/ReportView.java` | `data/system_report.txt` *(export)* |
 
 ---
 
