@@ -1,6 +1,6 @@
 package Model;
 
-public abstract class Users {
+public class Users {
   private String userId;
     private String name;
     private String email;
