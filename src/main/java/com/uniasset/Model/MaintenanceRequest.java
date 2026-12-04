@@ -1,9 +1,9 @@
-package Model;
+package com.uniasset.Model;
 
 import java.time.LocalDate;
 import java.util.Objects;
 
-public class MaintenanceRequest 
+public class MaintenanceRequest
 {
     private final String requestId;
     private final String borrowingId;
@@ -16,17 +16,17 @@ public class MaintenanceRequest
     private String resolutionNotes;
 
     public MaintenanceRequest
-(
-            String requestId,
-            String borrowingId,
-            String assetId,
-            String reportedByUserId,
-            String issueDescription,
-            MaintenanceStatus status,
-            LocalDate dateReported,
-            LocalDate dateResolved,
-            String resolutionNotes) 
-{
+            (
+                    String requestId,
+                    String borrowingId,
+                    String assetId,
+                    String reportedByUserId,
+                    String issueDescription,
+                    MaintenanceStatus status,
+                    LocalDate dateReported,
+                    LocalDate dateResolved,
+                    String resolutionNotes)
+    {
         this.requestId = required(requestId, "Request ID");
         this.borrowingId = safe(borrowingId);
         this.assetId = required(assetId, "Asset ID");
@@ -38,11 +38,11 @@ public class MaintenanceRequest
         this.resolutionNotes = safe(resolutionNotes);
     }
 
-    public static MaintenanceRequest fromFileLine(String line) 
-{
+    public static MaintenanceRequest fromFileLine(String line)
+    {
         String[] p = line.split("\\|", -1);
-        if (p.length != 9) 
-{
+        if (p.length != 9)
+        {
             throw new IllegalArgumentException("Expected 9 columns, got " + p.length);
         }
 
@@ -59,8 +59,8 @@ public class MaintenanceRequest
         );
     }
 
-    public String toFileLine() 
-{
+    public String toFileLine()
+    {
         return String.join("|",
                 requestId,
                 borrowingId,
@@ -74,98 +74,98 @@ public class MaintenanceRequest
         );
     }
 
-    private static LocalDate parseDate(String value) 
-{
+    private static LocalDate parseDate(String value)
+    {
         if (value == null) return null;
         String trimmed = value.trim();
         return (trimmed.isEmpty() || trimmed.equalsIgnoreCase("NULL")) ? null : LocalDate.parse(trimmed);
     }
 
-    private static String formatDate(LocalDate date) 
-{
+    private static String formatDate(LocalDate date)
+    {
         return date == null ? "NULL" : date.toString();
     }
 
-    private static String required(String value, String label) 
-{
+    private static String required(String value, String label)
+    {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(label + " is required.");
         }
         return sanitize(value);
     }
 
-    private static String safe(String value) 
-{
+    private static String safe(String value)
+    {
         return value == null ? "" : sanitize(value);
     }
 
-    private static String sanitize(String value) 
-{
+    private static String sanitize(String value)
+    {
         return value.replace("|", "/").replace("\n", " ").replace("\r", " ").trim();
     }
 
-    public String getRequestId() 
-{
+    public String getRequestId()
+    {
         return requestId;
     }
 
-    public String getBorrowingId() 
-{
+    public String getBorrowingId()
+    {
         return borrowingId;
     }
 
-    public String getAssetId() 
-{
+    public String getAssetId()
+    {
         return assetId;
     }
 
-    public String getReportedByUserId() 
-{
+    public String getReportedByUserId()
+    {
         return reportedByUserId;
     }
 
-    public String getIssueDescription() 
-{
+    public String getIssueDescription()
+    {
         return issueDescription;
     }
 
-    public void setIssueDescription(String issueDescription) 
-{
+    public void setIssueDescription(String issueDescription)
+    {
         this.issueDescription = required(issueDescription, "Issue description");
     }
 
-    public MaintenanceStatus getStatus() 
-{
+    public MaintenanceStatus getStatus()
+    {
         return status;
     }
 
-    public void setStatus(MaintenanceStatus status) 
-{
+    public void setStatus(MaintenanceStatus status)
+    {
         this.status = Objects.requireNonNull(status, "Maintenance status is required.");
     }
 
-    public LocalDate getDateReported() 
-{
+    public LocalDate getDateReported()
+    {
         return dateReported;
     }
 
-    public LocalDate getDateResolved() 
-{
+    public LocalDate getDateResolved()
+    {
         return dateResolved;
     }
 
-    public void setDateResolved(LocalDate dateResolved) 
-{
+    public void setDateResolved(LocalDate dateResolved)
+    {
         this.dateResolved = dateResolved;
     }
 
-    public String getResolutionNotes() 
-{
+    public String getResolutionNotes()
+    {
         return resolutionNotes;
     }
 
-    public void setResolutionNotes(String resolutionNotes) 
-{
+    public void setResolutionNotes(String resolutionNotes)
+    {
         this.resolutionNotes = safe(resolutionNotes);
     }
 }

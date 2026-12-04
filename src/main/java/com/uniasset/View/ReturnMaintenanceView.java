@@ -1,9 +1,9 @@
-package View;
+package com.uniasset.View;
 
-import Manager.MaintenanceManager;
-import Model.Borrowing;
-import Model.MaintenanceRequest;
-import Model.MaintenanceStatus;
+import com.uniasset.Manager.MaintenanceManager;
+import com.uniasset.Model.Borrowing;
+import com.uniasset.Model.MaintenanceRequest;
+import com.uniasset.Model.MaintenanceStatus;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;

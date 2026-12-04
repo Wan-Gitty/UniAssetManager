@@ -1,9 +1,9 @@
-package View;
+package com.uniasset.View;
 
-import Manager.BorrowingManager;
-import Manager.AssetManager;
-import Model.Asset;
-import Model.Borrowing;
+import com.uniasset.Manager.BorrowingManager;
+import com.uniasset.Manager.AssetManager;
+import com.uniasset.Model.Asset;
+import com.uniasset.Model.Borrowing;
 
 import java.time.LocalDate;
 import java.util.Comparator;
@@ -30,6 +30,7 @@ public class BorrowingView {
         this.role = role == null ? "" : role.toUpperCase();
         this.studentId = studentId;
     }
+
     public VBox createView() {
         VBox root = new VBox(12);
         root.setPadding(new Insets(18));

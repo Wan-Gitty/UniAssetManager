@@ -1,6 +1,7 @@
-package View;
+package com.uniasset.View;
 
-import Model.User;
+import com.uniasset.Manager.UserManager;
+import com.uniasset.Model.Users;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -16,7 +17,7 @@ public VBox createView() {
         root.setAlignment(Pos.CENTER);
         root.setMaxWidth(380);
 
-        Label titleLabel = new Label("UniAsset Manager — Login");
+        Label titleLabel = new Label("UniAsset com.uniasset.Manager — Login");
         titleLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
 
         TextField emailField = new TextField();
@@ -45,7 +46,7 @@ public VBox createView() {
                 return;
             }
 
-            User user = MainApp.userManager.authenticate(email, password);
+            Users user = UserManager.authenticate(email, password);
             if (user != null) {
                 statusLabel.setStyle("-fx-text-fill: green;");
                 statusLabel.setText("Welcome, " + user.getName() + "!");
@@ -137,11 +138,11 @@ public VBox createView() {
                     return;
                 }
 
-                User created;
+                Users created;
                 if ("STUDENT".equals(roleBox.getValue())) {
-                    created = MainApp.userManager.registerStudent(name, email, pw, num, extra);
+                    created = UserManager.registerStudent(name, email, pw, num, extra);
                 } else {
-                    created = MainApp.userManager.registerStaff(name, email, pw, num, extra);
+                    created = UserManager.registerStaff(name, email, pw, num, extra);
                 }
 
                 if (created != null) {

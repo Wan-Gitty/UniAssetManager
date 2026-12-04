@@ -1,16 +1,15 @@
-package Manager;
+package com.uniasset.Manager;
 
-import Model.Asset;
-import Model.AssetStatus;
-import Model.Borrowing;
-import Model.BorrowingStatus;
-import Storage.FileManager;
-import Util.IDGenerator;
+import com.uniasset.Model.Asset;
+import com.uniasset.Model.AssetStatus;
+import com.uniasset.Model.Borrowing;
+import com.uniasset.Model.BorrowingStatus;
+import com.uniasset.Storage.FileManager;
+import com.uniasset.Util.IDGenerator;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-/** Member 3 business logic. AssetManager is injected to avoid hard-coded global dependencies. */
 public class BorrowingManager {
     private final ArrayList<Borrowing> borrowings = new ArrayList<>();
     private final String filePath;

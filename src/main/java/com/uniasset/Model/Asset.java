@@ -1,8 +1,8 @@
-package Model;
+package com.uniasset.Model;
 
 public class Asset {
     private final String assetId;
-    private final String name;
+    private String name;
     private AssetStatus status;
 
     public Asset(String assetId, String name, AssetStatus status) {
