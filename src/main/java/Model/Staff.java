@@ -1,6 +1,6 @@
 package Model;
 
-public class Staff extends User {
+public class Staff extends Users {
     private String staffNumber;
     private String department;
 

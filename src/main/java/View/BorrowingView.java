@@ -30,6 +30,7 @@ public class BorrowingView {
         this.role = role == null ? "" : role.toUpperCase();
         this.studentId = studentId;
     }
+
     public VBox createView() {
         VBox root = new VBox(12);
         root.setPadding(new Insets(18));

@@ -2,15 +2,15 @@ package Manager;
 
 import Model.Staff;
 import Model.Student;
-import Model.User;
+import Model.Users;
 import Storage.FileManager;
 import Util.IDGenerator;
 import java.util.ArrayList;
 import java.util.List;
 
 public class UserManager {
-  private ArrayList<User> users;
-    private final String FILE_PATH = "data/users.txt";
+  private static ArrayList<Users> users;
+    private static final String FILE_PATH = "data/users.txt";
 
     public UserManager() {
         this.users = new ArrayList<>();
@@ -49,15 +49,15 @@ public class UserManager {
         }
     }
 
-    public void saveUsers() {
+    public static void saveUsers() {
         ArrayList<String> lines = new ArrayList<>();
-        for (User u : users) {
+        for (Users u : users) {
             lines.add(u.toFileString());
         }
         FileManager.writeLines(FILE_PATH, lines);
     }
 
-    public Student registerStudent(String name, String email, String pw, String studentNumber, String faculty) {
+    public static Student registerStudent(String name, String email, String pw, String studentNumber, String faculty) {
         if (isEmailRegistered(email)) {
             return null;
         }
@@ -68,7 +68,7 @@ public class UserManager {
         return student;
     }
 
-    public Staff registerStaff(String name, String email, String pw, String staffNumber, String department) {
+    public static Staff registerStaff(String name, String email, String pw, String staffNumber, String department) {
         if (isEmailRegistered(email)) {
             return null;
         }
@@ -79,11 +79,11 @@ public class UserManager {
         return staff;
     }
 
-    public User authenticate(String email, String pw) {
+    public static Users authenticate(String email, String pw) {
         if (email == null || pw == null) {
             return null;
         }
-        for (User u : users) {
+        for (Users u : users) {
             if (u.getEmail().equalsIgnoreCase(email.trim()) && u.getPassword().equals(pw)) {
                 return u;
             }
@@ -91,11 +91,11 @@ public class UserManager {
         return null;
     }
 
-    public User findUserById(String id) {
+    public Users findUsersById(String id) {
         if (id == null) {
             return null;
         }
-        for (User u : users) {
+        for (Users u : users) {
             if (u.getUserId().equalsIgnoreCase(id.trim())) {
                 return u;
             }
@@ -103,15 +103,15 @@ public class UserManager {
         return null;
     }
 
-    public ArrayList<User> getAllUsers() {
+    public ArrayList<Users> getAllUserss() {
         return users;
     }
 
-   private boolean isEmailRegistered(String email) {
+   private static boolean isEmailRegistered(String email) {
         if (email == null) {
             return true;
         }
-        for (User u : users) {
+        for (Users u : users) {
             if (u.getEmail().equalsIgnoreCase(email.trim())) {
                 return true;
             }
@@ -119,9 +119,9 @@ public class UserManager {
         return false;
     }
 
-    private ArrayList<String> getExistingIds() {
+    private static ArrayList<String> getExistingIds() {
         ArrayList<String> ids = new ArrayList<>();
-        for (User u : users) {
+        for (Users u : users) {
             ids.add(u.getUserId());
         }
         return ids;

@@ -10,7 +10,6 @@ import Util.IDGenerator;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-/** Member 3 business logic. AssetManager is injected to avoid hard-coded global dependencies. */
 public class BorrowingManager {
     private final ArrayList<Borrowing> borrowings = new ArrayList<>();
     private final String filePath;

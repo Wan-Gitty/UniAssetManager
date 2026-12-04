@@ -81,4 +81,4 @@ All persistent records are stored in `data/*.txt` using pipe-delimited (`|`) lin
 2. **Load Maven dependencies:**
    Open the project in IntelliJ IDEA, VS Code, Eclipse, or NetBeans and reload `pom.xml` so Maven downloads `javafx-controls`.
 3. **Run the application:**
-   Run `com.uniasset.MainApp` (or `com.uniasset.Launcher` if your IDE requires a non-`Application` main wrapper).
+   Run `MainApp` (or `com.uniasset.Launcher` if your IDE requires a non-`Application` main wrapper).
