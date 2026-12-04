@@ -1,9 +1,9 @@
-package com.uniasset.View;
+package View;
 
-import com.uniasset.MainApp;
-import com.uniasset.Manager.AssetManager;
-import com.uniasset.Model.Asset;
-import com.uniasset.Model.AssetStatus;
+import MainApp;
+import Manager.AssetManager;
+import Model.Asset;
+import Model.AssetStatus;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;

@@ -1,12 +1,12 @@
-package com.uniasset.Manager;
+package Manager;
 
-import com.uniasset.Model.AssetStatus;
-import com.uniasset.Model.Borrowing;
-import com.uniasset.Model.BorrowingStatus;
-import com.uniasset.Model.MaintenanceRequest;
-import com.uniasset.Model.MaintenanceStatus;
-import com.uniasset.Storage.FileManager;
-import com.uniasset.Util.IDGenerator;
+import Model.AssetStatus;
+import Model.Borrowing;
+import Model.BorrowingStatus;
+import Model.MaintenanceRequest;
+import Model.MaintenanceStatus;
+import Storage.FileManager;
+import Util.IDGenerator;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Objects;

@@ -1,6 +1,6 @@
-package com.uniasset.View;
+package View;
 
-import com.uniasset.MainApp;
+import MainApp;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -22,7 +22,7 @@ public class DashboardView {
         rootLayout.setTop(buildTopBar(userName, role));
         rootLayout.setLeft(buildSidebar(role));
 
-        Label welcome = new Label("Welcome to Dashboard com.uniasset.View, "+ userName+"! Select an option from the left menu");
+        Label welcome = new Label("Welcome to Dashboard View, "+ userName+"! Select an option from the left menu");
         welcome.setStyle("-fx-font-size: 16");
         setCenterContent(welcome);
 

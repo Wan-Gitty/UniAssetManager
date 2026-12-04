@@ -1,4 +1,4 @@
-package com.uniasset.Model;
+package Model;
 
 public enum MaintenanceStatus {
     OPEN,

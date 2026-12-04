@@ -1,4 +1,4 @@
-package com.uniasset.Model;
+package Model;
 
 import java.time.LocalDate;
 import java.util.Objects;

@@ -1,4 +1,4 @@
-package com.uniasset.Model;
+package Model;
 
 public class Staff extends Users {
     private String staffNumber;

@@ -1,4 +1,4 @@
-package com.uniasset.Model;
+package Model;
 
 public class Asset {
     private final String assetId;

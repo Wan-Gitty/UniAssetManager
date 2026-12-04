@@ -1,8 +1,8 @@
-package com.uniasset.Manager;
+package Manager;
 
-import com.uniasset.Model.Asset;
-import com.uniasset.Model.AssetStatus;
-import com.uniasset.Util.IDGenerator;
+import Model.Asset;
+import Model.AssetStatus;
+import Util.IDGenerator;
 
 import java.util.ArrayList;
 import java.util.List;

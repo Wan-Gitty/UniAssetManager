@@ -1,4 +1,4 @@
-package com.uniasset.View;
+package View;
 
 import javafx.scene.layout.VBox;
 import javafx.geometry.Insets;
@@ -46,11 +46,11 @@ public class ReportView {
         int openMaintenance = 0;
 
         /* UNCOMMENT IN PHASE 3 WHEN TEAMMATES MERGE:
-        totalUsers = com.uniasset.MainApp.userManager.getAllUsers().size();
-        totalAssets = com.uniasset.MainApp.assetManager.getAllAssets().size();
-        availableAssets = com.uniasset.MainApp.assetManager.getAvailableAssets().size();
-        borrowedAssets = com.uniasset.MainApp.borrowingManager.getActiveBorrowings().size();
-        openMaintenance = com.uniasset.MainApp.maintenanceManager.getOpenRequests().size();
+        totalUsers = MainApp.userManager.getAllUsers().size();
+        totalAssets = MainApp.assetManager.getAllAssets().size();
+        availableAssets = MainApp.assetManager.getAvailableAssets().size();
+        borrowedAssets = MainApp.borrowingManager.getActiveBorrowings().size();
+        openMaintenance = MainApp.maintenanceManager.getOpenRequests().size();
         */
 
         return "=== UNIASSET MANAGER LIVE REPORT ===\n"

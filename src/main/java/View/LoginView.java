@@ -1,7 +1,7 @@
-package com.uniasset.View;
+package View;
 
-import com.uniasset.Manager.UserManager;
-import com.uniasset.Model.Users;
+import Manager.UserManager;
+import Model.Users;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -17,7 +17,7 @@ public VBox createView() {
         root.setAlignment(Pos.CENTER);
         root.setMaxWidth(380);
 
-        Label titleLabel = new Label("UniAsset com.uniasset.Manager — Login");
+        Label titleLabel = new Label("UniAsset Manager — Login");
         titleLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
 
         TextField emailField = new TextField();

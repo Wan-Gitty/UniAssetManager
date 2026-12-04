@@ -1,7 +1,7 @@
 [uniasset_manager_readme.md](https://github.com/user-attachments/files/35819266/uniasset_manager_readme.md)
-# UniAsset com.uniasset.Manager
+# UniAsset Manager
 
-**UniAsset com.uniasset.Manager** is a JavaFX desktop application built using Object-Oriented Programming (OOP) principles for managing university equipment borrowing, returns, and maintenance tracking.
+**UniAsset Manager** is a JavaFX desktop application built using Object-Oriented Programming (OOP) principles for managing university equipment borrowing, returns, and maintenance tracking.
 
 The system allows **Students** to browse available IT and laboratory assets and submit borrowing requests, while **Staff** members can manage equipment inventory, approve or reject borrowing requests, process equipment returns, log maintenance tickets for damaged items, and export system summary reports.
 
@@ -19,7 +19,7 @@ The system allows **Students** to browse available IT and laboratory assets and 
 
 ```text
 src/main/java/com/uniasset/
-├── com.uniasset.MainApp.java                    # JavaFX entry point & shared static manager references
+├── MainApp.java                    # JavaFX entry point & shared static manager references
 ├── model/                          # Entity classes, inheritance hierarchies & status enums
 ├── manager/                        # Business logic, CRUD operations & file persistence managers
 ├── view/                           # Pure JavaFX UI screens (VBox / BorderPane / TableView)
@@ -39,7 +39,7 @@ Each team member is responsible for building their assigned domain classes acros
 | **HAZIQ DANIAL** | **Asset Management** | • `model/Asset.java` *(abstract)*<br>• `model/ITEquipment.java`<br>• `model/LaboratoryEquipment.java`<br>• `manager/AssetManager.java`<br>• `view/AssetView.java` | `data/assets.txt` |
 | **MOHAMAD ILHAM HAIQAL** | **Borrowing Management** | • `model/Borrowing.java`<br>• `manager/BorrowingManager.java`<br>• `view/BorrowingView.java` | `data/borrowings.txt` |
 | **AMMAR HAZIQ HIFZHAN** | **Return & Maintenance** | • `model/MaintenanceRequest.java`<br>• `manager/MaintenanceManager.java`<br>• `view/ReturnMaintenanceView.java` | `data/maintenance.txt` |
-| **MUZAMMIL KAMALUDDIN** | **File com.uniasset.Storage, IDs & Enums** | • `storage/FileManager.java`<br>• `util/IDGenerator.java`<br>• `model/AssetStatus.java`<br>• `model/BorrowingStatus.java`<br>• `model/MaintenanceStatus.java` | Initializes all 4 `.txt` files |
+| **MUZAMMIL KAMALUDDIN** | **File Storage, IDs & Enums** | • `storage/FileManager.java`<br>• `util/IDGenerator.java`<br>• `model/AssetStatus.java`<br>• `model/BorrowingStatus.java`<br>• `model/MaintenanceStatus.java` | Initializes all 4 `.txt` files |
 | **WAN ABDULLAH FAHMI** *(Captain)* | **JavaFX App Shell, Dashboard & Reports** | • `MainApp.java`<br>• `view/DashboardView.java`<br>• `view/ReportView.java` | `data/system_report.txt` *(export)* |
 
 ---
@@ -81,4 +81,4 @@ All persistent records are stored in `data/*.txt` using pipe-delimited (`|`) lin
 2. **Load Maven dependencies:**
    Open the project in IntelliJ IDEA, VS Code, Eclipse, or NetBeans and reload `pom.xml` so Maven downloads `javafx-controls`.
 3. **Run the application:**
-   Run `com.uniasset.MainApp` (or `com.uniasset.Launcher` if your IDE requires a non-`Application` main wrapper).
+   Run `MainApp` (or `com.uniasset.Launcher` if your IDE requires a non-`Application` main wrapper).

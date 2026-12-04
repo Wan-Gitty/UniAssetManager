@@ -1,4 +1,4 @@
-package com.uniasset.Model;
+package Model;
 
 public abstract class Users {
   private String userId;

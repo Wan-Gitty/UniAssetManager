@@ -1,12 +1,8 @@
-package com.uniasset;
-
-import com.uniasset.Manager.*;
-import com.uniasset.View.*;
-import com.uniasset.Manager.AssetManager;
-import com.uniasset.Manager.BorrowingManager;
-import com.uniasset.Manager.MaintenanceManager;
-import com.uniasset.Manager.UserManager;
-import com.uniasset.View.DashboardView;
+import Manager.AssetManager;
+import Manager.BorrowingManager;
+import Manager.MaintenanceManager;
+import Manager.UserManager;
+import View.DashboardView;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -26,7 +22,7 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) {
         primaryStage = stage;
-        primaryStage.setTitle("UniAsset com.uniasset.Manager");
+        primaryStage.setTitle("UniAsset Manager");
 
         loadAllData();
         showLoginScreen();
@@ -46,7 +42,7 @@ public class MainApp extends Application {
         VBox box = new VBox(15);
         box.setAlignment(Pos.CENTER);
 
-        Label title = new Label("UniAsset com.uniasset.Manager — Temporary Login");
+        Label title = new Label("UniAsset Manager — Temporary Login");
         title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
         Button studentLoginBtn = new Button("Test Login as Student");

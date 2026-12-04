@@ -1,10 +1,10 @@
-package com.uniasset.Manager;
+package Manager;
 
-import com.uniasset.Model.Staff;
-import com.uniasset.Model.Student;
-import com.uniasset.Model.Users;
-import com.uniasset.Storage.FileManager;
-import com.uniasset.Util.IDGenerator;
+import Model.Staff;
+import Model.Student;
+import Model.Users;
+import Storage.FileManager;
+import Util.IDGenerator;
 import java.util.ArrayList;
 import java.util.List;
 

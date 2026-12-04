@@ -1,8 +1,8 @@
-import com.uniasset.Manager.AssetManager;
-import com.uniasset.Manager.BorrowingManager;
-import com.uniasset.Model.Asset;
-import com.uniasset.Model.AssetStatus;
-import com.uniasset.Model.Borrowing;
+import Manager.AssetManager;
+import Manager.BorrowingManager;
+import Model.Asset;
+import Model.AssetStatus;
+import Model.Borrowing;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

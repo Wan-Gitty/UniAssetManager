@@ -1,9 +1,9 @@
-package com.uniasset.View;
+package View;
 
-import com.uniasset.Manager.BorrowingManager;
-import com.uniasset.Manager.AssetManager;
-import com.uniasset.Model.Asset;
-import com.uniasset.Model.Borrowing;
+import Manager.BorrowingManager;
+import Manager.AssetManager;
+import Model.Asset;
+import Model.Borrowing;
 
 import java.time.LocalDate;
 import java.util.Comparator;

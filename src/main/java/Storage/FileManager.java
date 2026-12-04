@@ -1,4 +1,4 @@
-package com.uniasset.Storage;
+package Storage;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
