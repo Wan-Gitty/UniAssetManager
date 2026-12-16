@@ -1,13 +1,13 @@
 package Model;
 
-public abstract class Users {
+public class Users {
   private String userId;
     private String name;
     private String email;
     private String password;
     protected String role;
 
-    public Users(String userId, String name, String email, String password, String role) {
+    public User(String userId, String name, String email, String password, String role) {
         this.userId = userId;
         this.name = name;
         this.email = email;
