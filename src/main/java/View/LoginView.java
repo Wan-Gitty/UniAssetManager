@@ -1,7 +1,6 @@
 package View;
 
-import Manager.UserManager;
-import Model.Users;
+import Model.User;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -46,7 +45,7 @@ public VBox createView() {
                 return;
             }
 
-            Users user = UserManager.authenticate(email, password);
+            User user = MainApp.userManager.authenticate(email, password);
             if (user != null) {
                 statusLabel.setStyle("-fx-text-fill: green;");
                 statusLabel.setText("Welcome, " + user.getName() + "!");
@@ -138,11 +137,11 @@ public VBox createView() {
                     return;
                 }
 
-                Users created;
+                User created;
                 if ("STUDENT".equals(roleBox.getValue())) {
-                    created = UserManager.registerStudent(name, email, pw, num, extra);
+                    created = MainApp.userManager.registerStudent(name, email, pw, num, extra);
                 } else {
-                    created = UserManager.registerStaff(name, email, pw, num, extra);
+                    created = MainApp.userManager.registerStaff(name, email, pw, num, extra);
                 }
 
                 if (created != null) {
